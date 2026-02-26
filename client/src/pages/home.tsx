@@ -368,11 +368,11 @@ export default function Home() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {promotions.map((promo) => (
+              {promotions.slice(0, 4).map((promo) => (
                 <div
                   key={promo.id}
                   data-testid={`card-promo-${promo.id}`}
-                  className="bg-white rounded-[16px] overflow-hidden flex flex-col shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                  className="bg-[#f0edf4] rounded-[16px] overflow-hidden flex flex-col shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
                 >
                   <div className="relative w-full" style={{ height: "220px" }}>
                     <img
