@@ -127,7 +127,7 @@ export default function Home() {
             data-testid="hero-title"
           >
             Compartilhe milhas,<br />
-            <span className="text-primary" style={{ filter: "brightness(1.3)" }}>
+            <span className="text-primary">
               compartilhe o mundo
             </span>
           </h1>
