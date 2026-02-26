@@ -1,266 +1,461 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { MapPin, ArrowRight, Plane } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ArrowLeftRight, Check, ChevronDown, CalendarDays, PlaneTakeoff, PlaneLanding, Search } from "lucide-react";
+import { SiWhatsapp, SiInstagram, SiX } from "react-icons/si";
+
+const imgLogoBranco = "https://www.figma.com/api/mcp/asset/f263c944-f203-4bec-a489-927907f35d8e";
+const imgLogoBrancoFooter = "https://www.figma.com/api/mcp/asset/d122fc74-02f0-4dfa-8bf4-e8ababb64b37";
+const imgBanner1 = "https://www.figma.com/api/mcp/asset/06490d5f-f3e5-437c-ac5b-5b1b00e00089";
+const imgBanner1Ellipse1 = "https://www.figma.com/api/mcp/asset/8128034e-75d9-4ba7-9ab3-c4d6e42892ba";
+const imgBanner1Ellipse3 = "https://www.figma.com/api/mcp/asset/b24c6244-57e6-41d1-9715-1e3fec8d9e9f";
+const imgBanner1A = "https://www.figma.com/api/mcp/asset/e11cc071-4bda-4d3d-8d41-682476719652";
+const imgBanner2 = "https://www.figma.com/api/mcp/asset/f01a146e-c564-4e95-adfa-e487728bb0af";
+const imgAtacama = "https://www.figma.com/api/mcp/asset/441117c3-a3da-40d0-b8fe-59b788d7e7e6";
+const imgVeneza = "https://www.figma.com/api/mcp/asset/ce3be0b3-1df2-45fc-a52c-c51d0e2caf4a";
+const imgPatagonia = "https://www.figma.com/api/mcp/asset/93a953e7-df3e-4785-896a-d1c0ea1fc333";
+const imgGrandCanyon = "https://www.figma.com/api/mcp/asset/e68bc989-d736-43c0-ab02-feecfaea20df";
+const imgTurquia = "https://www.figma.com/api/mcp/asset/71820b28-eb38-431d-acfc-fbc0020900df";
+const imgCordilheira = "https://www.figma.com/api/mcp/asset/0f2d7e3f-7cf0-4ccd-8a6e-b22a5c216f45";
+const imgAvatar = "https://www.figma.com/api/mcp/asset/51fb69be-452a-48c3-8d6b-1bbcdaa4776e";
 
 const promotions = [
+  { id: 1, name: "Atacama", price: "R$ 500", image: imgAtacama },
+  { id: 2, name: "Veneza", price: "R$ 1.500", image: imgVeneza },
+  { id: 3, name: "Patagônia", price: "R$ 700", image: imgPatagonia },
+  { id: 4, name: "Grand Canyon", price: "R$ 1.200", image: imgGrandCanyon },
+  { id: 5, name: "Turquia", price: "R$ 1.800", image: imgTurquia },
+  { id: 6, name: "Cordilheira dos Andes", price: "R$ 800", image: imgCordilheira },
+];
+
+const testimonials = [
   {
     id: 1,
-    title: "Machu Picchu, Peru",
-    location: "América do Sul",
-    price: "45.000",
-    image: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=600&q=80",
-    tag: "Mais Procurado",
+    text: "A Jornada foi uma das melhores agências de viagens que eu já experimentei. O serviço ao cliente foi excepcional, e toda a equipe foi muito atenciosa e prestativa.",
+    name: "Lauro Matos",
+    avatar: imgAvatar,
   },
   {
     id: 2,
-    title: "Paris, França",
-    location: "Europa",
-    price: "62.000",
-    image: "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600&q=80",
-    tag: "Oferta Especial",
+    text: "Recomendo fortemente a agência de viagens Jornada. Eles oferecem um serviço personalizado e de alta qualidade que excedeu minhas expectativas em minha última viagem.",
+    name: "Talita Magalhães",
+    avatar: imgAvatar,
   },
   {
     id: 3,
-    title: "Tóquio, Japão",
-    location: "Ásia",
-    price: "78.000",
-    image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80",
-    tag: "Imperdível",
-  },
-  {
-    id: 4,
-    title: "Santorini, Grécia",
-    location: "Europa",
-    price: "55.000",
-    image: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80",
-    tag: "Promoção",
-  },
-  {
-    id: 5,
-    title: "Bali, Indonésia",
-    location: "Ásia",
-    price: "38.000",
-    image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80",
-    tag: "Mais Procurado",
-  },
-  {
-    id: 6,
-    title: "Nova York, EUA",
-    location: "América do Norte",
-    price: "52.000",
-    image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&q=80",
-    tag: "Destaque",
+    text: "Minha viagem com a Jornada foi incrível! Recomendo muito a agência para quem busca uma experiência emocionante e personalizada a partir das nossas necessidades.",
+    name: "Mariana Faustino",
+    avatar: imgAvatar,
   },
 ];
 
 export default function Home() {
+  const [tripType, setTripType] = useState<"round" | "one-way">("round");
+  const [origin, setOrigin] = useState("");
+  const [destination, setDestination] = useState("");
+  const [dateIda, setDateIda] = useState("");
+  const [dateVolta, setDateVolta] = useState("");
+
+  function swapCities() {
+    setOrigin(destination);
+    setDestination(origin);
+  }
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white" style={{ fontFamily: "'Roboto', sans-serif" }}>
 
-      {/* Navbar */}
-      <header className="sticky top-0 z-50 bg-black text-white">
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
-
-          {/* Logo */}
-          <div className="flex items-center gap-2" data-testid="logo">
-            <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
-              <Plane className="w-4 h-4 text-white" />
-            </div>
-            <span className="font-bold text-lg tracking-tight text-white">
-              Jornada<span className="text-primary">Milhas</span>
-            </span>
+      {/* ── Header ── */}
+      <header className="bg-black w-full" data-testid="header">
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between px-4 sm:px-10 lg:px-[220px] py-4">
+          <div className="h-10 w-[162px] relative shrink-0" data-testid="logo">
+            <img
+              src={imgLogoBranco}
+              alt="Jornada Milhas"
+              className="absolute inset-0 w-full h-full object-contain"
+            />
           </div>
-
-          {/* Nav links */}
-          <nav className="flex items-center gap-2">
+          <nav className="flex items-center gap-10" data-testid="nav">
             <button
               data-testid="nav-vender-milhas"
-              className="text-white/80 text-sm font-medium px-4 py-2 rounded-md transition-colors hover:text-white"
+              className="text-white text-base font-medium leading-6 hover:opacity-80 transition-opacity"
             >
-              Vender Milhas
+              Vender milhas
             </button>
             <button
               data-testid="nav-sobre"
-              className="text-white/80 text-sm font-medium px-4 py-2 rounded-md transition-colors hover:text-white"
+              className="text-white text-base font-medium leading-6 hover:opacity-80 transition-opacity"
             >
               Sobre
             </button>
-            <Button
-              data-testid="nav-cadastre-se"
-              className="bg-primary text-white border-primary-border text-sm font-semibold px-5"
-            >
-              Cadastre-se
-            </Button>
+            <div className="flex items-center gap-4">
+              <button
+                data-testid="nav-cadastre-se"
+                className="bg-[#6750a4] text-white text-sm font-medium leading-5 px-6 py-[10px] rounded-[100px] hover:opacity-90 transition-opacity"
+              >
+                Cadastre-se
+              </button>
+              <button
+                data-testid="nav-entrar"
+                className="border border-[#79747e] text-[#6750a4] text-sm font-medium leading-5 px-6 py-[10px] rounded-[100px] hover:bg-[#6750a4]/5 transition-colors"
+              >
+                Entrar
+              </button>
+            </div>
           </nav>
         </div>
       </header>
 
-      {/* Hero */}
+      {/* ── Banner / Hero ── */}
       <section
         className="relative w-full overflow-hidden"
-        style={{ height: "580px" }}
+        style={{ height: "400px" }}
         data-testid="hero-section"
       >
-        {/* Background image */}
-        <img
-          src="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1600&q=85"
-          alt="Machu Picchu"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <img
+            src={imgBanner1}
+            alt="Banner Jornada Milhas"
+            className="absolute w-full max-w-none object-cover"
+            style={{ height: "145.14%", top: "-45.82%" }}
+          />
+        </div>
 
-        {/* Dark gradient wash for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
-
-        {/* Hero content */}
-        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-6 gap-6">
-          <Badge
-            className="bg-highlight/90 text-highlight-foreground border-none text-xs font-semibold uppercase tracking-widest px-4 py-1"
-            data-testid="hero-badge"
-          >
-            Voe mais longe com suas milhas
-          </Badge>
-
-          <h1
-            className="text-white font-bold leading-tight max-w-3xl"
-            style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}
-            data-testid="hero-title"
-          >
-            Compartilhe milhas,<br />
-            <span className="text-primary">
-              compartilhe o mundo
-            </span>
-          </h1>
-
-          <div className="flex items-center gap-3 mt-2 flex-wrap justify-center">
-            <Button
-              size="lg"
-              className="bg-primary text-white border-primary-border px-8 font-semibold text-base"
-              data-testid="hero-cta-primary"
+        <div className="relative h-full max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-[220px] flex items-center justify-between gap-6">
+          <div className="flex flex-col gap-6 shrink-0">
+            <h1
+              className="text-white font-normal leading-[52px]"
+              style={{ fontSize: "45px", fontVariationSettings: "'wdth' 100" }}
+              data-testid="hero-title"
             >
-              Ver Promoções
-              <ArrowRight className="w-4 h-4" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-white/40 text-white backdrop-blur-sm bg-white/10 px-8 font-semibold text-base"
-              data-testid="hero-cta-secondary"
-            >
-              Vender Milhas
-            </Button>
+              Compartilhe milhas,<br />
+              compartilhe o mundo.
+            </h1>
+            <div className="flex items-center gap-3 flex-wrap">
+              <button
+                data-testid="hero-cta-primary"
+                className="bg-[#6750a4] text-white text-base font-semibold px-8 py-3 rounded-[100px] flex items-center gap-2 hover:opacity-90 transition-opacity"
+              >
+                Ver Promoções
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                data-testid="hero-cta-secondary"
+                className="border border-white/40 text-white backdrop-blur-sm bg-white/10 text-base font-semibold px-8 py-3 rounded-[100px] hover:bg-white/20 transition-colors"
+              >
+                Vender Milhas
+              </button>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center leading-0 relative shrink-0 hidden lg:flex">
+            <div className="rotate-180 -scale-y-100">
+              <div className="inline-grid grid-cols-[max-content] grid-rows-[max-content] place-items-start relative">
+                <div className="col-start-1 row-start-1 ml-[272px] mt-[75px] relative size-[215px]">
+                  <img src={imgBanner1Ellipse3} alt="" className="absolute block max-w-none size-full" />
+                </div>
+                <div className="col-start-1 row-start-1 flex items-center justify-center ml-[272px] mt-0 relative size-[123px]">
+                  <div className="rotate-180 -scale-y-100">
+                    <img src={imgBanner1A} alt="" className="relative block max-w-none size-full" />
+                  </div>
+                </div>
+                <div className="col-start-1 row-start-1 h-[311px] ml-0 mt-[0.41px] relative w-[310px]">
+                  <img src={imgBanner1Ellipse1} alt="" className="absolute block max-w-none size-full" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Promotions section */}
-      <section className="max-w-7xl mx-auto px-6 py-16" data-testid="promotions-section">
-
-        {/* Section header */}
-        <div className="flex flex-col items-center text-center gap-3 mb-12">
-          <Badge
-            className="bg-primary/10 text-primary border-primary/20 text-xs font-semibold uppercase tracking-widest px-4 py-1"
-            data-testid="promotions-badge"
-          >
-            Promoções Exclusivas
-          </Badge>
-          <h2 className="text-3xl font-bold text-foreground" data-testid="promotions-title">
-            Destinos em destaque
-          </h2>
-          <p className="text-muted-foreground text-base max-w-md" data-testid="promotions-subtitle">
-            Aproveite as melhores ofertas e viaje pelo mundo gastando menos milhas do que imagina.
-          </p>
-        </div>
-
-        {/* Cards grid 3x2 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {promotions.map((promo) => (
-            <div
-              key={promo.id}
-              data-testid={`card-promo-${promo.id}`}
-              className="hover-elevate rounded-lg cursor-pointer group"
+      {/* ── Passagens / Search ── */}
+      <section className="w-full" data-testid="search-section">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-[196px] py-10">
+          <div className="bg-[#f5f5f5] rounded-[16px] p-6 flex flex-col gap-8">
+            <h2
+              className="text-black text-[32px] font-normal leading-10"
+              style={{ fontVariationSettings: "'wdth' 100" }}
+              data-testid="search-title"
             >
-              <Card className="overflow-visible rounded-lg border border-card-border bg-card">
-                {/* Card image */}
-                <div className="relative rounded-t-lg overflow-hidden" style={{ height: "200px" }}>
-                  <img
-                    src={promo.image}
-                    alt={promo.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    data-testid={`img-promo-${promo.id}`}
-                  />
-                  {/* Tag badge over image */}
-                  <div className="absolute top-3 left-3">
-                    <Badge
-                      className="bg-highlight text-highlight-foreground border-none text-xs font-semibold px-2.5 py-0.5"
-                      data-testid={`badge-promo-${promo.id}`}
-                    >
-                      {promo.tag}
-                    </Badge>
+              Passagens
+            </h2>
+
+            <div className="flex flex-col gap-6">
+              <div className="flex items-center gap-4 flex-wrap">
+                <div className="flex items-stretch h-12" data-testid="trip-type-selector">
+                  <button
+                    data-testid="btn-ida-volta"
+                    onClick={() => setTripType("round")}
+                    className={`flex items-center gap-2 px-3 py-[10px] rounded-l-[100px] border border-[#79747e] text-sm font-medium leading-5 transition-colors ${
+                      tripType === "round"
+                        ? "bg-[#e8def8] text-[#1d192b]"
+                        : "bg-transparent text-[#1d1b20]"
+                    }`}
+                  >
+                    {tripType === "round" && <Check className="w-5 h-5" />}
+                    Ida e volta
+                  </button>
+                  <button
+                    data-testid="btn-somente-ida"
+                    onClick={() => setTripType("one-way")}
+                    className={`flex items-center gap-2 px-3 py-[10px] rounded-r-[100px] border border-l-0 border-[#79747e] text-sm font-medium leading-5 transition-colors ${
+                      tripType === "one-way"
+                        ? "bg-[#e8def8] text-[#1d192b]"
+                        : "bg-transparent text-[#1d1b20]"
+                    }`}
+                  >
+                    {tripType === "one-way" && <Check className="w-5 h-5" />}
+                    Somente Ida
+                  </button>
+                </div>
+
+                <button
+                  data-testid="filter-chip"
+                  className="flex items-center gap-2 h-8 pl-4 pr-2 py-[6px] border border-[#79747e] rounded-lg text-sm font-medium text-[#49454f] leading-5 hover:bg-black/5 transition-colors"
+                >
+                  1 adulto
+                  <ChevronDown className="w-6 h-6" />
+                </button>
+              </div>
+
+              <div className="flex items-stretch gap-0 flex-wrap gap-y-3">
+                <div className="flex items-stretch flex-1 min-w-[280px]">
+                  <div className="flex items-center flex-1 bg-white border border-[#79747e] rounded-l-[4px] px-3 gap-3 h-14">
+                    <PlaneTakeoff className="w-6 h-6 text-[#49454f] shrink-0" />
+                    <input
+                      data-testid="input-origem"
+                      type="text"
+                      placeholder="Origem"
+                      value={origin}
+                      onChange={e => setOrigin(e.target.value)}
+                      className="flex-1 bg-transparent text-sm text-[#1d1b20] placeholder:text-[#49454f] outline-none"
+                    />
+                  </div>
+
+                  <button
+                    data-testid="btn-swap"
+                    onClick={swapCities}
+                    className="flex items-center justify-center w-10 h-14 bg-white border-t border-b border-[#79747e] text-[#49454f] hover:bg-gray-50 transition-colors shrink-0"
+                    title="Trocar cidades"
+                  >
+                    <ArrowLeftRight className="w-5 h-5" />
+                  </button>
+
+                  <div className="flex items-center flex-1 bg-white border border-l-0 border-[#79747e] px-3 gap-3 h-14">
+                    <PlaneLanding className="w-6 h-6 text-[#49454f] shrink-0" />
+                    <input
+                      data-testid="input-destino"
+                      type="text"
+                      placeholder="Destino"
+                      value={destination}
+                      onChange={e => setDestination(e.target.value)}
+                      className="flex-1 bg-transparent text-sm text-[#1d1b20] placeholder:text-[#49454f] outline-none"
+                    />
                   </div>
                 </div>
 
-                <CardContent className="p-4 flex flex-col gap-3">
-                  {/* Location */}
-                  <div className="flex items-center gap-1.5 text-muted-foreground text-xs font-medium">
-                    <MapPin className="w-3 h-3" />
-                    <span data-testid={`text-location-${promo.id}`}>{promo.location}</span>
-                  </div>
-
-                  {/* Title */}
-                  <h3
-                    className="text-foreground font-bold text-base leading-snug"
-                    data-testid={`text-title-${promo.id}`}
-                  >
-                    {promo.title}
-                  </h3>
-
-                  {/* Price + button */}
-                  <div className="flex items-center justify-between gap-2 mt-1">
-                    <div>
-                      <span className="text-xs text-muted-foreground">a partir de</span>
-                      <div className="flex items-baseline gap-1">
-                        <span
-                          className="text-xl font-extrabold text-primary leading-none"
-                          data-testid={`text-price-${promo.id}`}
-                        >
-                          {promo.price}
-                        </span>
-                        <span className="text-xs text-muted-foreground font-medium">milhas</span>
-                      </div>
+                <div className="flex items-stretch">
+                  <div className="flex items-center bg-white border border-l-0 border-[#79747e] px-4 gap-2 h-14 min-w-[156px]">
+                    <div className="flex flex-col flex-1">
+                      <label className="text-[11px] text-[#49454f] leading-4">Data de ida</label>
+                      <input
+                        data-testid="input-data-ida"
+                        type="date"
+                        value={dateIda}
+                        onChange={e => setDateIda(e.target.value)}
+                        className="bg-transparent text-sm text-[#1d1b20] outline-none w-full"
+                      />
                     </div>
-
-                    <Button
-                      size="sm"
-                      className="bg-primary text-primary-foreground border-primary-border font-semibold text-xs px-4"
-                      data-testid={`button-detalhes-${promo.id}`}
-                    >
-                      Detalhes
-                    </Button>
+                    <CalendarDays className="w-6 h-6 text-[#49454f] shrink-0" />
                   </div>
-                </CardContent>
-              </Card>
-            </div>
-          ))}
-        </div>
 
-        {/* Load more / see all */}
-        <div className="flex justify-center mt-10">
-          <Button
-            size="lg"
-            variant="outline"
-            className="px-10 font-semibold text-sm"
-            data-testid="button-ver-todas"
-          >
-            Ver todas as promoções
-            <ArrowRight className="w-4 h-4" />
-          </Button>
+                  {tripType === "round" && (
+                    <div className="flex items-center bg-white border border-l-0 border-[#79747e] px-4 gap-2 h-14 min-w-[156px]">
+                      <div className="flex flex-col flex-1">
+                        <label className="text-[11px] text-[#49454f] leading-4">Data de volta</label>
+                        <input
+                          data-testid="input-data-volta"
+                          type="date"
+                          value={dateVolta}
+                          onChange={e => setDateVolta(e.target.value)}
+                          className="bg-transparent text-sm text-[#1d1b20] outline-none w-full"
+                        />
+                      </div>
+                      <CalendarDays className="w-6 h-6 text-[#49454f] shrink-0" />
+                    </div>
+                  )}
+
+                  <button
+                    data-testid="btn-buscar"
+                    className="flex items-center justify-center gap-2 bg-[#6750a4] text-white text-sm font-medium leading-5 px-6 h-14 rounded-r-[4px] hover:opacity-90 transition-opacity shrink-0"
+                  >
+                    <Search className="w-5 h-5" />
+                    Buscar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-black text-white/60 text-center py-6 text-sm mt-4">
-        <p data-testid="footer-text">© 2026 JornadaMilhas. Todos os direitos reservados.</p>
+      {/* ── Promoções ── */}
+      <section className="w-full" data-testid="promotions-section">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-[220px] py-10">
+          <h2
+            className="text-black text-[32px] font-normal leading-10 mb-8"
+            style={{ fontVariationSettings: "'wdth' 100" }}
+            data-testid="promotions-title"
+          >
+            Promoções
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {promotions.map((promo) => (
+              <div
+                key={promo.id}
+                data-testid={`card-promo-${promo.id}`}
+                className="bg-[#fef7ff] border border-[#cac4d0] rounded-[12px] overflow-hidden flex flex-col hover:shadow-md transition-shadow"
+              >
+                <div className="relative w-full" style={{ height: "260px" }}>
+                  <img
+                    src={promo.image}
+                    alt={promo.name}
+                    data-testid={`img-promo-${promo.id}`}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-6 p-4 flex-1">
+                  <div className="flex flex-col gap-1 text-center">
+                    <p
+                      className="text-[#1d1b20] text-2xl font-normal leading-8"
+                      style={{ fontVariationSettings: "'wdth' 100" }}
+                      data-testid={`text-title-${promo.id}`}
+                    >
+                      {promo.name}
+                    </p>
+                    <p
+                      className="text-[#49454f] text-[32px] font-normal leading-10"
+                      style={{ fontVariationSettings: "'wdth' 100" }}
+                      data-testid={`text-price-${promo.id}`}
+                    >
+                      {promo.price}
+                    </p>
+                  </div>
+
+                  <button
+                    data-testid={`button-ver-${promo.id}`}
+                    className="w-full bg-[#6750a4] text-white text-sm font-medium leading-5 py-[10px] px-6 rounded-[100px] hover:opacity-90 transition-opacity"
+                  >
+                    Ver
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Depoimentos ── */}
+      <section className="w-full" data-testid="testimonials-section">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-[220px] py-10">
+          <h2
+            className="text-black text-[32px] font-normal leading-10 mb-8"
+            style={{ fontVariationSettings: "'wdth' 100" }}
+            data-testid="testimonials-title"
+          >
+            Depoimentos
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {testimonials.map((t) => (
+              <div
+                key={t.id}
+                data-testid={`card-depoimento-${t.id}`}
+                className="bg-[#fef7ff] flex items-start gap-4 pl-4 pr-6 py-3"
+              >
+                <div className="shrink-0">
+                  <img
+                    src={t.avatar}
+                    alt={t.name}
+                    data-testid={`img-avatar-${t.id}`}
+                    className="w-14 h-14 object-cover"
+                  />
+                </div>
+                <div className="flex flex-col flex-1 overflow-hidden">
+                  <p
+                    className="text-[#49454f] text-base font-normal leading-6"
+                    style={{ fontVariationSettings: "'wdth' 100" }}
+                    data-testid={`text-depoimento-${t.id}`}
+                  >
+                    {t.text}
+                  </p>
+                  <p
+                    className="text-[#1d1b20] text-base font-medium leading-6 mt-auto"
+                    style={{ fontVariationSettings: "'wdth' 100" }}
+                    data-testid={`text-nome-${t.id}`}
+                  >
+                    {t.name}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Banner 2 ── */}
+      <section
+        className="relative w-full overflow-hidden"
+        style={{ height: "400px" }}
+        data-testid="banner2-section"
+      >
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <img
+            src={imgBanner2}
+            alt=""
+            className="absolute w-full max-w-none object-cover"
+            style={{ height: "145.14%", top: "-3.32%" }}
+          />
+        </div>
+      </section>
+
+      {/* ── Footer ── */}
+      <footer className="bg-black w-full" data-testid="footer">
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between px-4 sm:px-10 lg:px-[220px] py-8">
+          <div className="flex flex-col gap-4">
+            <div className="h-10 w-[162px] relative">
+              <img
+                src={imgLogoBrancoFooter}
+                alt="Jornada Milhas"
+                data-testid="footer-logo"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            </div>
+            <div className="flex flex-col gap-2 text-[#f5f5f5] text-base font-normal leading-6" style={{ fontVariationSettings: "'wdth' 100" }}>
+              <p data-testid="footer-horario">Horário de atendimento: 08h - 20h (Segunda a Sábado)</p>
+              <p data-testid="footer-credits">Desenvolvido por Alura. Projeto fictício sem fins comerciais.</p>
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center gap-4">
+            <p
+              className="text-[#f5f5f5] text-base font-normal leading-6"
+              style={{ fontVariationSettings: "'wdth' 100" }}
+            >
+              Acesse nossas redes:
+            </p>
+            <div className="flex items-center gap-2">
+              <a href="#" data-testid="social-whatsapp" className="text-white hover:opacity-80 transition-opacity">
+                <SiWhatsapp size={32} />
+              </a>
+              <a href="#" data-testid="social-instagram" className="text-white hover:opacity-80 transition-opacity">
+                <SiInstagram size={32} />
+              </a>
+              <a href="#" data-testid="social-twitter" className="text-white hover:opacity-80 transition-opacity">
+                <SiX size={32} />
+              </a>
+            </div>
+          </div>
+        </div>
       </footer>
 
     </div>
