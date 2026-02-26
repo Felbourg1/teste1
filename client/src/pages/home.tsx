@@ -80,6 +80,8 @@ export default function Home() {
   const { data: promotions = [], isLoading: isLoadingPromos } = useQuery<Promotion[]>({
     queryKey: ["/api/promotions"],
   });
+  const [showAllPromos, setShowAllPromos] = useState(false);
+  const visiblePromos = showAllPromos ? promotions : promotions.slice(0, 4);
 
   function swapCities() {
     setOrigin(destination);
@@ -357,24 +359,24 @@ export default function Home() {
           </h2>
 
           {isLoadingPromos ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {[1, 2, 3, 4].map((i) => (
                 <div
                   key={i}
-                  className="bg-white rounded-[16px] overflow-hidden animate-pulse shadow-sm"
-                  style={{ height: "420px" }}
+                  className="bg-[#f0edf4] rounded-[16px] overflow-hidden animate-pulse shadow-sm"
+                  style={{ height: "380px" }}
                 />
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {promotions.slice(0, 4).map((promo) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {visiblePromos.map((promo) => (
                 <div
                   key={promo.id}
                   data-testid={`card-promo-${promo.id}`}
                   className="bg-[#f0edf4] rounded-[16px] overflow-hidden flex flex-col shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
                 >
-                  <div className="relative w-full" style={{ height: "220px" }}>
+                  <div className="relative w-full" style={{ height: "260px" }}>
                     <img
                       src={promo.image}
                       alt={promo.name}
@@ -445,14 +447,15 @@ export default function Home() {
             </div>
           )}
 
-          {!isLoadingPromos && (
+          {!isLoadingPromos && promotions.length > 4 && (
             <div className="flex justify-center mt-8">
               <button
                 data-testid="button-ver-mais"
+                onClick={() => setShowAllPromos((prev) => !prev)}
                 className="flex items-center gap-2 border border-[#6750a4] text-[#6750a4] text-sm font-medium leading-5 px-8 py-[10px] rounded-[100px] hover:bg-[#6750a4]/8 transition-colors"
               >
-                Ver mais promoções
-                <ArrowRight className="w-4 h-4" />
+                {showAllPromos ? "Ver menos" : "Ver mais promoções"}
+                <ArrowRight className={`w-4 h-4 transition-transform ${showAllPromos ? "rotate-90" : ""}`} />
               </button>
             </div>
           )}
