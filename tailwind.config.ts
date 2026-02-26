@@ -75,6 +75,10 @@ export default {
           foreground: "hsl(var(--sidebar-accent-foreground) / <alpha-value>)",
           border: "var(--sidebar-accent-border)"
         },
+        highlight: {
+          DEFAULT: "hsl(var(--highlight) / <alpha-value>)",
+          foreground: "hsl(var(--highlight-foreground) / <alpha-value>)",
+        },
         status: {
           online: "rgb(34 197 94)",
           away: "rgb(245 158 11)",

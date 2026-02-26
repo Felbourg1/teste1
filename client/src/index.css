@@ -38,6 +38,8 @@
   --destructive-foreground: 0 0% 98%;
   --input: 0 0% 75%;
   --ring: 267 85% 58%;
+  --highlight: 28 95% 55%;
+  --highlight-foreground: 0 0% 100%;
   --chart-1: 267 70% 45%;
   --chart-2: 25 95% 53%;
   --chart-3: 267 45% 35%;
@@ -122,6 +124,8 @@
   --destructive-foreground: 0 0% 98%;
   --input: 0 0% 35%;
   --ring: 267 85% 58%;
+  --highlight: 28 90% 55%;
+  --highlight-foreground: 0 0% 100%;
   --chart-1: 267 80% 70%;
   --chart-2: 25 95% 65%;
   --chart-3: 267 60% 80%;
