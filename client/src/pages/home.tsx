@@ -132,10 +132,6 @@ export default function Home() {
             </span>
           </h1>
 
-          <p className="text-white/80 text-lg max-w-xl leading-relaxed" data-testid="hero-subtitle">
-            Encontre as melhores promoções de viagem e transforme suas milhas em experiências inesquecíveis.
-          </p>
-
           <div className="flex items-center gap-3 mt-2 flex-wrap justify-center">
             <Button
               size="lg"
