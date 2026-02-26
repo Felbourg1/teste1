@@ -444,6 +444,18 @@ export default function Home() {
               ))}
             </div>
           )}
+
+          {!isLoadingPromos && (
+            <div className="flex justify-center mt-8">
+              <button
+                data-testid="button-ver-mais"
+                className="flex items-center gap-2 border border-[#6750a4] text-[#6750a4] text-sm font-medium leading-5 px-8 py-[10px] rounded-[100px] hover:bg-[#6750a4]/8 transition-colors"
+              >
+                Ver mais promoções
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
