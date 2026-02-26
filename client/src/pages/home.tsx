@@ -1,32 +1,40 @@
 import { useState } from "react";
-import { ArrowRight, ArrowLeftRight, Check, ChevronDown, CalendarDays, PlaneTakeoff, PlaneLanding, Search } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import {
+  ArrowRight,
+  ArrowLeftRight,
+  Check,
+  ChevronDown,
+  CalendarDays,
+  PlaneTakeoff,
+  PlaneLanding,
+  Search,
+  MapPin,
+  Users,
+} from "lucide-react";
 import { SiWhatsapp, SiInstagram, SiX } from "react-icons/si";
+import type { Promotion } from "@shared/schema";
 
-const imgLogoBranco = "https://www.figma.com/api/mcp/asset/f263c944-f203-4bec-a489-927907f35d8e";
-const imgLogoBrancoFooter = "https://www.figma.com/api/mcp/asset/d122fc74-02f0-4dfa-8bf4-e8ababb64b37";
-const imgBanner1 = "https://www.figma.com/api/mcp/asset/06490d5f-f3e5-437c-ac5b-5b1b00e00089";
-const imgBanner1Ellipse1 = "https://www.figma.com/api/mcp/asset/8128034e-75d9-4ba7-9ab3-c4d6e42892ba";
-const imgBanner1Ellipse3 = "https://www.figma.com/api/mcp/asset/b24c6244-57e6-41d1-9715-1e3fec8d9e9f";
-const imgBanner1A = "https://www.figma.com/api/mcp/asset/e11cc071-4bda-4d3d-8d41-682476719652";
-const imgBanner2 = "https://www.figma.com/api/mcp/asset/f01a146e-c564-4e95-adfa-e487728bb0af";
-const imgAtacama = "https://www.figma.com/api/mcp/asset/441117c3-a3da-40d0-b8fe-59b788d7e7e6";
-const imgVeneza = "https://www.figma.com/api/mcp/asset/ce3be0b3-1df2-45fc-a52c-c51d0e2caf4a";
-const imgPatagonia = "https://www.figma.com/api/mcp/asset/93a953e7-df3e-4785-896a-d1c0ea1fc333";
-const imgGrandCanyon = "https://www.figma.com/api/mcp/asset/e68bc989-d736-43c0-ab02-feecfaea20df";
-const imgTurquia = "https://www.figma.com/api/mcp/asset/71820b28-eb38-431d-acfc-fbc0020900df";
-const imgCordilheira = "https://www.figma.com/api/mcp/asset/0f2d7e3f-7cf0-4ccd-8a6e-b22a5c216f45";
-const imgAvatar1 = "https://www.figma.com/api/mcp/asset/c32de92e-ff00-4ba2-83ee-d367e733c4e0";
-const imgAvatar2 = "https://www.figma.com/api/mcp/asset/177ee651-0bc6-4015-bc57-0e3b635ae8e9";
-const imgAvatar3 = "https://www.figma.com/api/mcp/asset/8adf8e55-dd1a-439c-bd8c-b92c00d36eea";
-
-const promotions = [
-  { id: 1, name: "Atacama", price: "R$ 500", image: imgAtacama },
-  { id: 2, name: "Veneza", price: "R$ 1.500", image: imgVeneza },
-  { id: 3, name: "Patagônia", price: "R$ 700", image: imgPatagonia },
-  { id: 4, name: "Grand Canyon", price: "R$ 1.200", image: imgGrandCanyon },
-  { id: 5, name: "Turquia", price: "R$ 1.800", image: imgTurquia },
-  { id: 6, name: "Cordilheira dos Andes", price: "R$ 800", image: imgCordilheira },
-];
+const imgLogoBranco =
+  "https://www.figma.com/api/mcp/asset/f263c944-f203-4bec-a489-927907f35d8e";
+const imgLogoBrancoFooter =
+  "https://www.figma.com/api/mcp/asset/d122fc74-02f0-4dfa-8bf4-e8ababb64b37";
+const imgBanner1 =
+  "https://www.figma.com/api/mcp/asset/06490d5f-f3e5-437c-ac5b-5b1b00e00089";
+const imgBanner1Ellipse1 =
+  "https://www.figma.com/api/mcp/asset/8128034e-75d9-4ba7-9ab3-c4d6e42892ba";
+const imgBanner1Ellipse3 =
+  "https://www.figma.com/api/mcp/asset/b24c6244-57e6-41d1-9715-1e3fec8d9e9f";
+const imgBanner1A =
+  "https://www.figma.com/api/mcp/asset/e11cc071-4bda-4d3d-8d41-682476719652";
+const imgBanner2 =
+  "https://www.figma.com/api/mcp/asset/f01a146e-c564-4e95-adfa-e487728bb0af";
+const imgAvatar1 =
+  "https://www.figma.com/api/mcp/asset/c32de92e-ff00-4ba2-83ee-d367e733c4e0";
+const imgAvatar2 =
+  "https://www.figma.com/api/mcp/asset/177ee651-0bc6-4015-bc57-0e3b635ae8e9";
+const imgAvatar3 =
+  "https://www.figma.com/api/mcp/asset/8adf8e55-dd1a-439c-bd8c-b92c00d36eea";
 
 const testimonials = [
   {
@@ -49,6 +57,19 @@ const testimonials = [
   },
 ];
 
+function formatPrice(price: string) {
+  return `R$ ${Number(price).toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+}
+
+function formatDate(dateStr: string) {
+  const [year, month, day] = dateStr.split("-");
+  return new Date(Number(year), Number(month) - 1, Number(day)).toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 export default function Home() {
   const [tripType, setTripType] = useState<"round" | "one-way">("round");
   const [origin, setOrigin] = useState("");
@@ -56,14 +77,20 @@ export default function Home() {
   const [dateIda, setDateIda] = useState("");
   const [dateVolta, setDateVolta] = useState("");
 
+  const { data: promotions = [], isLoading: isLoadingPromos } = useQuery<Promotion[]>({
+    queryKey: ["/api/promotions"],
+  });
+
   function swapCities() {
     setOrigin(destination);
     setDestination(origin);
   }
 
   return (
-    <div className="min-h-screen bg-white" style={{ fontFamily: "'Roboto', sans-serif" }}>
-
+    <div
+      className="min-h-screen bg-white"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
       {/* ── Header ── */}
       <header className="bg-black w-full" data-testid="header">
         <div className="max-w-[1440px] mx-auto flex items-center justify-between px-4 sm:px-10 lg:px-[220px] py-4">
@@ -127,7 +154,8 @@ export default function Home() {
               style={{ fontSize: "45px", fontVariationSettings: "'wdth' 100" }}
               data-testid="hero-title"
             >
-              Compartilhe milhas,<br />
+              Compartilhe milhas,
+              <br />
               compartilhe o mundo.
             </h1>
             <div className="flex items-center gap-3 flex-wrap">
@@ -151,15 +179,27 @@ export default function Home() {
             <div className="rotate-180 -scale-y-100">
               <div className="inline-grid grid-cols-[max-content] grid-rows-[max-content] place-items-start relative">
                 <div className="col-start-1 row-start-1 ml-[272px] mt-[75px] relative size-[215px]">
-                  <img src={imgBanner1Ellipse3} alt="" className="absolute block max-w-none size-full" />
+                  <img
+                    src={imgBanner1Ellipse3}
+                    alt=""
+                    className="absolute block max-w-none size-full"
+                  />
                 </div>
                 <div className="col-start-1 row-start-1 flex items-center justify-center ml-[272px] mt-0 relative size-[123px]">
                   <div className="rotate-180 -scale-y-100">
-                    <img src={imgBanner1A} alt="" className="relative block max-w-none w-full h-auto" />
+                    <img
+                      src={imgBanner1A}
+                      alt=""
+                      className="relative block max-w-none w-[123px] h-[123px]"
+                    />
                   </div>
                 </div>
                 <div className="col-start-1 row-start-1 h-[311px] ml-0 mt-[0.41px] relative w-[310px]">
-                  <img src={imgBanner1Ellipse1} alt="" className="absolute block max-w-none size-full" />
+                  <img
+                    src={imgBanner1Ellipse1}
+                    alt=""
+                    className="absolute block max-w-none size-full"
+                  />
                 </div>
               </div>
             </div>
@@ -181,7 +221,10 @@ export default function Home() {
 
             <div className="flex flex-col gap-6">
               <div className="flex items-center gap-4 flex-wrap">
-                <div className="flex items-stretch h-12" data-testid="trip-type-selector">
+                <div
+                  className="flex items-stretch h-12"
+                  data-testid="trip-type-selector"
+                >
                   <button
                     data-testid="btn-ida-volta"
                     onClick={() => setTripType("round")}
@@ -226,7 +269,7 @@ export default function Home() {
                       type="text"
                       placeholder="Origem"
                       value={origin}
-                      onChange={e => setOrigin(e.target.value)}
+                      onChange={(e) => setOrigin(e.target.value)}
                       className="flex-1 bg-transparent text-sm text-[#1d1b20] placeholder:text-[#49454f] outline-none"
                     />
                   </div>
@@ -247,7 +290,7 @@ export default function Home() {
                       type="text"
                       placeholder="Destino"
                       value={destination}
-                      onChange={e => setDestination(e.target.value)}
+                      onChange={(e) => setDestination(e.target.value)}
                       className="flex-1 bg-transparent text-sm text-[#1d1b20] placeholder:text-[#49454f] outline-none"
                     />
                   </div>
@@ -256,12 +299,14 @@ export default function Home() {
                 <div className="flex items-stretch">
                   <div className="flex items-center bg-white border border-l-0 border-[#79747e] px-4 gap-2 h-14 min-w-[156px]">
                     <div className="flex flex-col flex-1">
-                      <label className="text-[11px] text-[#49454f] leading-4">Data de ida</label>
+                      <label className="text-[11px] text-[#49454f] leading-4">
+                        Data de ida
+                      </label>
                       <input
                         data-testid="input-data-ida"
                         type="date"
                         value={dateIda}
-                        onChange={e => setDateIda(e.target.value)}
+                        onChange={(e) => setDateIda(e.target.value)}
                         className="bg-transparent text-sm text-[#1d1b20] outline-none w-full"
                       />
                     </div>
@@ -271,12 +316,14 @@ export default function Home() {
                   {tripType === "round" && (
                     <div className="flex items-center bg-white border border-l-0 border-[#79747e] px-4 gap-2 h-14 min-w-[156px]">
                       <div className="flex flex-col flex-1">
-                        <label className="text-[11px] text-[#49454f] leading-4">Data de volta</label>
+                        <label className="text-[11px] text-[#49454f] leading-4">
+                          Data de volta
+                        </label>
                         <input
                           data-testid="input-data-volta"
                           type="date"
                           value={dateVolta}
-                          onChange={e => setDateVolta(e.target.value)}
+                          onChange={(e) => setDateVolta(e.target.value)}
                           className="bg-transparent text-sm text-[#1d1b20] outline-none w-full"
                         />
                       </div>
@@ -309,50 +356,77 @@ export default function Home() {
             Promoções
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {promotions.map((promo) => (
-              <div
-                key={promo.id}
-                data-testid={`card-promo-${promo.id}`}
-                className="bg-[#fef7ff] border border-[#cac4d0] rounded-[12px] overflow-hidden flex flex-col hover:shadow-md transition-shadow"
-              >
-                <div className="relative w-full" style={{ height: "260px" }}>
-                  <img
-                    src={promo.image}
-                    alt={promo.name}
-                    data-testid={`img-promo-${promo.id}`}
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                </div>
-
-                <div className="flex flex-col gap-6 p-4 flex-1">
-                  <div className="flex flex-col gap-1 text-center">
-                    <p
-                      className="text-[#1d1b20] text-2xl font-normal leading-8"
-                      style={{ fontVariationSettings: "'wdth' 100" }}
-                      data-testid={`text-title-${promo.id}`}
-                    >
-                      {promo.name}
-                    </p>
-                    <p
-                      className="text-[#49454f] text-[32px] font-normal leading-10"
-                      style={{ fontVariationSettings: "'wdth' 100" }}
-                      data-testid={`text-price-${promo.id}`}
-                    >
-                      {promo.price}
-                    </p>
+          {isLoadingPromos ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div
+                  key={i}
+                  className="bg-[#fef7ff] border border-[#cac4d0] rounded-[12px] overflow-hidden animate-pulse"
+                  style={{ height: "420px" }}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {promotions.map((promo) => (
+                <div
+                  key={promo.id}
+                  data-testid={`card-promo-${promo.id}`}
+                  className="bg-[#fef7ff] border border-[#cac4d0] rounded-[12px] overflow-hidden flex flex-col hover:shadow-md transition-shadow"
+                >
+                  <div className="relative w-full" style={{ height: "260px" }}>
+                    <img
+                      src={promo.image}
+                      alt={promo.name}
+                      data-testid={`img-promo-${promo.id}`}
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
                   </div>
 
-                  <button
-                    data-testid={`button-ver-${promo.id}`}
-                    className="w-full bg-[#6750a4] text-white text-sm font-medium leading-5 py-[10px] px-6 rounded-[100px] hover:opacity-90 transition-opacity"
-                  >
-                    Ver
-                  </button>
+                  <div className="flex flex-col gap-4 p-4 flex-1">
+                    <div className="flex flex-col gap-1 text-center">
+                      <p
+                        className="text-[#1d1b20] text-2xl font-normal leading-8"
+                        style={{ fontVariationSettings: "'wdth' 100" }}
+                        data-testid={`text-title-${promo.id}`}
+                      >
+                        {promo.name}
+                      </p>
+                      <p
+                        className="text-[#49454f] text-[32px] font-normal leading-10"
+                        style={{ fontVariationSettings: "'wdth' 100" }}
+                        data-testid={`text-price-${promo.id}`}
+                      >
+                        {formatPrice(promo.price)}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-col gap-1.5 text-sm text-[#49454f]">
+                      <div className="flex items-center gap-1.5" data-testid={`text-location-${promo.id}`}>
+                        <MapPin className="w-4 h-4 shrink-0" />
+                        <span>{promo.location}, {promo.country}</span>
+                      </div>
+                      <div className="flex items-center gap-1.5" data-testid={`text-date-${promo.id}`}>
+                        <CalendarDays className="w-4 h-4 shrink-0" />
+                        <span>{formatDate(promo.date)}</span>
+                      </div>
+                      <div className="flex items-center gap-1.5" data-testid={`text-people-${promo.id}`}>
+                        <Users className="w-4 h-4 shrink-0" />
+                        <span>{promo.people} {promo.people === 1 ? "pessoa" : "pessoas"}</span>
+                      </div>
+                    </div>
+
+                    <button
+                      data-testid={`button-ver-${promo.id}`}
+                      className="mt-auto w-full bg-[#6750a4] text-white text-sm font-medium leading-5 py-[10px] px-6 rounded-[100px] hover:opacity-90 transition-opacity"
+                    >
+                      Ver
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -432,9 +506,16 @@ export default function Home() {
                 className="absolute inset-0 w-full h-full object-cover"
               />
             </div>
-            <div className="flex flex-col gap-2 text-[#f5f5f5] text-base font-normal leading-6" style={{ fontVariationSettings: "'wdth' 100" }}>
-              <p data-testid="footer-horario">Horário de atendimento: 08h - 20h (Segunda a Sábado)</p>
-              <p data-testid="footer-credits">Desenvolvido por Alura. Projeto fictício sem fins comerciais.</p>
+            <div
+              className="flex flex-col gap-2 text-[#f5f5f5] text-base font-normal leading-6"
+              style={{ fontVariationSettings: "'wdth' 100" }}
+            >
+              <p data-testid="footer-horario">
+                Horário de atendimento: 08h - 20h (Segunda a Sábado)
+              </p>
+              <p data-testid="footer-credits">
+                Desenvolvido por Alura. Projeto fictício sem fins comerciais.
+              </p>
             </div>
           </div>
 
@@ -446,20 +527,31 @@ export default function Home() {
               Acesse nossas redes:
             </p>
             <div className="flex items-center gap-2">
-              <a href="#" data-testid="social-whatsapp" className="text-white hover:opacity-80 transition-opacity">
+              <a
+                href="#"
+                data-testid="social-whatsapp"
+                className="text-white hover:opacity-80 transition-opacity"
+              >
                 <SiWhatsapp size={32} />
               </a>
-              <a href="#" data-testid="social-instagram" className="text-white hover:opacity-80 transition-opacity">
+              <a
+                href="#"
+                data-testid="social-instagram"
+                className="text-white hover:opacity-80 transition-opacity"
+              >
                 <SiInstagram size={32} />
               </a>
-              <a href="#" data-testid="social-twitter" className="text-white hover:opacity-80 transition-opacity">
+              <a
+                href="#"
+                data-testid="social-twitter"
+                className="text-white hover:opacity-80 transition-opacity"
+              >
                 <SiX size={32} />
               </a>
             </div>
           </div>
         </div>
       </footer>
-
     </div>
   );
 }
