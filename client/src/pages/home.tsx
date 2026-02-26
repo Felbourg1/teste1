@@ -155,7 +155,7 @@ export default function Home() {
                 </div>
                 <div className="col-start-1 row-start-1 flex items-center justify-center ml-[272px] mt-0 relative size-[123px]">
                   <div className="rotate-180 -scale-y-100">
-                    <img src={imgBanner1A} alt="" className="relative block max-w-none size-full" />
+                    <img src={imgBanner1A} alt="" className="relative block max-w-none w-full h-auto" />
                   </div>
                 </div>
                 <div className="col-start-1 row-start-1 h-[311px] ml-0 mt-[0.41px] relative w-[310px]">
