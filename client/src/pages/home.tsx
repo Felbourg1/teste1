@@ -361,7 +361,7 @@ export default function Home() {
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div
                   key={i}
-                  className="bg-[#fef7ff] border border-[#cac4d0] rounded-[12px] overflow-hidden animate-pulse"
+                  className="bg-white rounded-[16px] overflow-hidden animate-pulse shadow-sm"
                   style={{ height: "420px" }}
                 />
               ))}
@@ -372,55 +372,72 @@ export default function Home() {
                 <div
                   key={promo.id}
                   data-testid={`card-promo-${promo.id}`}
-                  className="bg-[#fef7ff] border border-[#cac4d0] rounded-[12px] overflow-hidden flex flex-col hover:shadow-md transition-shadow"
+                  className="bg-white rounded-[16px] overflow-hidden flex flex-col shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
                 >
-                  <div className="relative w-full" style={{ height: "260px" }}>
+                  <div className="relative w-full" style={{ height: "220px" }}>
                     <img
                       src={promo.image}
                       alt={promo.name}
                       data-testid={`img-promo-${promo.id}`}
                       className="absolute inset-0 w-full h-full object-cover"
                     />
-                  </div>
-
-                  <div className="flex flex-col gap-4 p-4 flex-1">
-                    <div className="flex flex-col gap-1 text-center">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                    <div className="absolute top-3 left-3">
+                      <span className="bg-[#f97316] text-white text-xs font-semibold px-3 py-1 rounded-[100px] uppercase tracking-wide">
+                        Promoção
+                      </span>
+                    </div>
+                    <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between">
                       <p
-                        className="text-[#1d1b20] text-2xl font-normal leading-8"
-                        style={{ fontVariationSettings: "'wdth' 100" }}
+                        className="text-white text-xl font-semibold leading-7 drop-shadow"
                         data-testid={`text-title-${promo.id}`}
                       >
                         {promo.name}
                       </p>
-                      <p
-                        className="text-[#49454f] text-[32px] font-normal leading-10"
-                        style={{ fontVariationSettings: "'wdth' 100" }}
-                        data-testid={`text-price-${promo.id}`}
-                      >
-                        {formatPrice(promo.price)}
-                      </p>
+                      <div className="flex items-center gap-1 text-white/90 text-xs shrink-0 ml-2" data-testid={`text-location-${promo.id}`}>
+                        <MapPin className="w-3.5 h-3.5 shrink-0" />
+                        <span>{promo.country}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-4 p-5 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-col gap-0.5">
+                        <span className="text-[11px] text-[#79747e] uppercase tracking-widest font-medium">
+                          a partir de
+                        </span>
+                        <p
+                          className="text-[#f97316] text-[28px] font-bold leading-8"
+                          data-testid={`text-price-${promo.id}`}
+                        >
+                          {formatPrice(promo.price)}
+                        </p>
+                      </div>
+                      <div className="w-[1px] self-stretch bg-[#ece6f0]" />
+                      <div className="flex flex-col gap-1.5 text-xs text-[#49454f] min-w-0">
+                        <div className="flex items-center gap-1.5" data-testid={`text-date-${promo.id}`}>
+                          <CalendarDays className="w-3.5 h-3.5 text-[#6750a4] shrink-0" />
+                          <span className="truncate">{formatDate(promo.date)}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5" data-testid={`text-people-${promo.id}`}>
+                          <Users className="w-3.5 h-3.5 text-[#6750a4] shrink-0" />
+                          <span>{promo.people} {promo.people === 1 ? "pessoa" : "pessoas"}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <MapPin className="w-3.5 h-3.5 text-[#6750a4] shrink-0" />
+                          <span className="truncate">{promo.location}</span>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="flex flex-col gap-1.5 text-sm text-[#49454f]">
-                      <div className="flex items-center gap-1.5" data-testid={`text-location-${promo.id}`}>
-                        <MapPin className="w-4 h-4 shrink-0" />
-                        <span>{promo.location}, {promo.country}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5" data-testid={`text-date-${promo.id}`}>
-                        <CalendarDays className="w-4 h-4 shrink-0" />
-                        <span>{formatDate(promo.date)}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5" data-testid={`text-people-${promo.id}`}>
-                        <Users className="w-4 h-4 shrink-0" />
-                        <span>{promo.people} {promo.people === 1 ? "pessoa" : "pessoas"}</span>
-                      </div>
-                    </div>
+                    <div className="h-[1px] bg-[#ece6f0]" />
 
                     <button
                       data-testid={`button-ver-${promo.id}`}
-                      className="mt-auto w-full bg-[#6750a4] text-white text-sm font-medium leading-5 py-[10px] px-6 rounded-[100px] hover:opacity-90 transition-opacity"
+                      className="w-full bg-[#6750a4] text-white text-sm font-medium leading-5 py-[10px] px-6 rounded-[100px] hover:bg-[#5b44a0] active:bg-[#4f3a8f] transition-colors"
                     >
-                      Ver
+                      Ver oferta
                     </button>
                   </div>
                 </div>
