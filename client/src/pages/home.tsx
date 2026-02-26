@@ -15,7 +15,9 @@ const imgPatagonia = "https://www.figma.com/api/mcp/asset/93a953e7-df3e-4785-896
 const imgGrandCanyon = "https://www.figma.com/api/mcp/asset/e68bc989-d736-43c0-ab02-feecfaea20df";
 const imgTurquia = "https://www.figma.com/api/mcp/asset/71820b28-eb38-431d-acfc-fbc0020900df";
 const imgCordilheira = "https://www.figma.com/api/mcp/asset/0f2d7e3f-7cf0-4ccd-8a6e-b22a5c216f45";
-const imgAvatar = "https://www.figma.com/api/mcp/asset/51fb69be-452a-48c3-8d6b-1bbcdaa4776e";
+const imgAvatar1 = "https://www.figma.com/api/mcp/asset/c32de92e-ff00-4ba2-83ee-d367e733c4e0";
+const imgAvatar2 = "https://www.figma.com/api/mcp/asset/177ee651-0bc6-4015-bc57-0e3b635ae8e9";
+const imgAvatar3 = "https://www.figma.com/api/mcp/asset/8adf8e55-dd1a-439c-bd8c-b92c00d36eea";
 
 const promotions = [
   { id: 1, name: "Atacama", price: "R$ 500", image: imgAtacama },
@@ -31,19 +33,19 @@ const testimonials = [
     id: 1,
     text: "A Jornada foi uma das melhores agências de viagens que eu já experimentei. O serviço ao cliente foi excepcional, e toda a equipe foi muito atenciosa e prestativa.",
     name: "Lauro Matos",
-    avatar: imgAvatar,
+    avatar: imgAvatar1,
   },
   {
     id: 2,
     text: "Recomendo fortemente a agência de viagens Jornada. Eles oferecem um serviço personalizado e de alta qualidade que excedeu minhas expectativas em minha última viagem.",
     name: "Talita Magalhães",
-    avatar: imgAvatar,
+    avatar: imgAvatar2,
   },
   {
     id: 3,
     text: "Minha viagem com a Jornada foi incrível! Recomendo muito a agência para quem busca uma experiência emocionante e personalizada a partir das nossas necessidades.",
     name: "Mariana Faustino",
-    avatar: imgAvatar,
+    avatar: imgAvatar3,
   },
 ];
 
