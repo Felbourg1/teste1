@@ -1,12 +1,11 @@
 import { type User, type InsertUser, type Promotion, type InsertPromotion, users, promotions } from "@shared/schema";
-import { randomUUID } from "crypto";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  createUser(user: Partial<User> & Pick<User, "username" | "password">): Promise<User>;
   getPromotions(): Promise<Promotion[]>;
   getPromotion(id: number): Promise<Promotion | undefined>;
   createPromotion(promo: InsertPromotion): Promise<Promotion>;
@@ -23,8 +22,8 @@ export class DatabaseStorage implements IStorage {
     return result[0];
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const result = await db.insert(users).values(insertUser).returning();
+  async createUser(insertUser: Partial<User> & Pick<User, "username" | "password">): Promise<User> {
+    const result = await db.insert(users).values(insertUser as any).returning();
     return result[0];
   }
 

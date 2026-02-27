@@ -9,10 +9,14 @@ import {
   PlaneTakeoff,
   PlaneLanding,
   Search,
+  LogOut,
 } from "lucide-react";
 import { SiWhatsapp, SiInstagram, SiX } from "react-icons/si";
 import type { Promotion } from "@shared/schema";
 import { PromotionCard } from "@/components/PromotionCard";
+import { AuthModal } from "@/components/AuthModal";
+import { useAuth } from "@/context/AuthContext";
+import { useLocation } from "wouter";
 
 const imgLogoBranco =
   "https://www.figma.com/api/mcp/asset/f263c944-f203-4bec-a489-927907f35d8e";
@@ -69,6 +73,15 @@ export default function Home() {
   const [showAllPromos, setShowAllPromos] = useState(false);
   const visiblePromos = showAllPromos ? promotions : promotions.slice(0, 4);
 
+  const { user, logout } = useAuth();
+  const [, setLocation] = useLocation();
+  const [authModal, setAuthModal] = useState<"login" | "register" | null>(null);
+  const initial = user?.name?.charAt(0).toUpperCase() || user?.username?.charAt(0).toUpperCase() || "U";
+
+  async function handleLogout() {
+    await logout();
+  }
+
   function swapCities() {
     setOrigin(destination);
     setDestination(origin);
@@ -103,22 +116,57 @@ export default function Home() {
               Sobre
             </button>
             <div className="flex items-center gap-4">
-              <button
-                data-testid="nav-cadastre-se"
-                className="bg-[#6750a4] text-white text-sm font-medium leading-5 px-6 py-[10px] rounded-[100px] hover:opacity-90 transition-opacity"
-              >
-                Cadastre-se
-              </button>
-              <button
-                data-testid="nav-entrar"
-                className="border border-[#79747e] text-[#6750a4] text-sm font-medium leading-5 px-6 py-[10px] rounded-[100px] hover:bg-[#6750a4]/5 transition-colors"
-              >
-                Entrar
-              </button>
+              {user ? (
+                <>
+                  <button
+                    onClick={() => setLocation("/perfil")}
+                    data-testid="nav-avatar"
+                    className="w-10 h-10 rounded-full bg-[#eaddff] flex items-center justify-center hover:opacity-90 transition-opacity"
+                    title={user.name || user.username}
+                  >
+                    <span className="text-[#6750a4] font-semibold text-base leading-none">
+                      {initial}
+                    </span>
+                  </button>
+                  <button
+                    onClick={handleLogout}
+                    data-testid="nav-sair"
+                    className="flex items-center gap-2 border border-[#79747e] text-[#6750a4] text-sm font-medium leading-5 px-4 py-[10px] rounded-[100px] hover:bg-[#6750a4]/5 transition-colors"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    Sair
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    data-testid="nav-cadastre-se"
+                    onClick={() => setAuthModal("register")}
+                    className="bg-[#6750a4] text-white text-sm font-medium leading-5 px-6 py-[10px] rounded-[100px] hover:opacity-90 transition-opacity"
+                  >
+                    Cadastre-se
+                  </button>
+                  <button
+                    data-testid="nav-entrar"
+                    onClick={() => setAuthModal("login")}
+                    className="border border-[#79747e] text-[#6750a4] text-sm font-medium leading-5 px-6 py-[10px] rounded-[100px] hover:bg-[#6750a4]/5 transition-colors"
+                  >
+                    Entrar
+                  </button>
+                </>
+              )}
             </div>
           </nav>
         </div>
       </header>
+
+      {authModal && (
+        <AuthModal
+          open={true}
+          onClose={() => setAuthModal(null)}
+          initialView={authModal}
+        />
+      )}
 
       {/* ── Banner / Hero ── */}
       <section

@@ -32,6 +32,11 @@ Preferred communication style: Simple, everyday language.
 - **Routes**: Defined in `server/routes.ts`. Active API endpoints:
   - `GET /api/promotions` — Returns all travel promotions from the database
   - `POST /api/promotions` — Creates a new promotion (validated via Zod)
+  - `POST /api/auth/register` — Creates user account (name, username/email, password, birth_date, terms_accepted); hashes password with bcrypt
+  - `POST /api/auth/login` — Authenticates user, sets session cookie; returns user object (no password)
+  - `POST /api/auth/logout` — Destroys session
+  - `GET /api/auth/me` — Returns current session user or 401
+- **Session**: express-session middleware configured in `server/index.ts` with `SESSION_SECRET` env var, 7-day cookie
 - **Storage Layer**: `server/storage.ts` defines an `IStorage` interface implemented by `DatabaseStorage`, which uses Drizzle ORM with PostgreSQL for all data operations.
 - **DB Connection**: `server/db.ts` creates a `pg.Pool` connection using `DATABASE_URL` and wraps it with Drizzle ORM.
 - **Dev Mode**: In development, Vite runs as middleware inside the Express server (`server/vite.ts`), enabling HMR through the same HTTP server.
@@ -41,7 +46,7 @@ Preferred communication style: Simple, everyday language.
 
 - **ORM**: Drizzle ORM with PostgreSQL dialect
 - **Schema**: Defined in `shared/schema.ts`. Tables:
-  - `users` — `id` (UUID), `username`, `password`
+  - `users` — `id` (UUID), `username` (email), `password` (bcrypt hash), `name`, `birth_date`, `terms_accepted`
   - `promotions` — `id` (serial), `name`, `price` (numeric), `location`, `country`, `date`, `people`, `image`
 - **Validation**: `drizzle-zod` auto-generates Zod schemas from Drizzle table definitions
 - **Current State**: Fully wired to PostgreSQL via `DatabaseStorage`. The promotions table is seeded with 6 destinations (Atacama, Veneza, Patagônia, Grand Canyon, Turquia, Cordilheira dos Andes).
