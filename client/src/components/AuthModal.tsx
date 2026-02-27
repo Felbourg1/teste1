@@ -87,6 +87,21 @@ export function AuthModal({ open, onClose, initialView = "login" }: AuthModalPro
     setView(v);
   }
 
+  function parseServerError(err: any, fallback: string): string {
+    try {
+      const raw = err?.message ?? "";
+      const jsonStart = raw.indexOf("{");
+      if (jsonStart !== -1) {
+        const parsed = JSON.parse(raw.slice(jsonStart));
+        if (parsed.errors?.length) return parsed.errors[0].message;
+        if (parsed.message) return parsed.message;
+      }
+    } catch {
+      // ignore parse failures
+    }
+    return fallback;
+  }
+
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setIsPending(true);
@@ -95,10 +110,8 @@ export function AuthModal({ open, onClose, initialView = "login" }: AuthModalPro
       onClose();
       setLocation("/perfil");
     } catch (err: any) {
-      const msg = err?.message?.includes("401")
-        ? "Email ou senha inválidos"
-        : "Erro ao fazer login. Tente novamente.";
-      toast({ title: "Erro", description: msg, variant: "destructive" });
+      const msg = parseServerError(err, "Erro ao fazer login. Tente novamente.");
+      toast({ title: "Erro ao entrar", description: msg, variant: "destructive" });
     } finally {
       setIsPending(false);
     }
@@ -127,10 +140,8 @@ export function AuthModal({ open, onClose, initialView = "login" }: AuthModalPro
       setRegTerms(false);
       switchView("login");
     } catch (err: any) {
-      const msg = err?.message?.includes("409")
-        ? "Este email já está cadastrado."
-        : "Erro ao criar conta. Tente novamente.";
-      toast({ title: "Erro", description: msg, variant: "destructive" });
+      const msg = parseServerError(err, "Erro ao criar conta. Tente novamente.");
+      toast({ title: "Erro no cadastro", description: msg, variant: "destructive" });
     } finally {
       setIsPending(false);
     }
@@ -222,14 +233,17 @@ export function AuthModal({ open, onClose, initialView = "login" }: AuthModalPro
                     onChange={setRegEmail}
                     required
                   />
-                  <FloatingInput
-                    id="reg-password"
-                    label="Senha"
-                    type="password"
-                    value={regPassword}
-                    onChange={setRegPassword}
-                    required
-                  />
+                  <div className="flex flex-col gap-1">
+                    <FloatingInput
+                      id="reg-password"
+                      label="Senha"
+                      type="password"
+                      value={regPassword}
+                      onChange={setRegPassword}
+                      required
+                    />
+                    <span className="text-[11px] text-[#49454f] pl-1">Mínimo de 6 caracteres</span>
+                  </div>
                   <div className="relative w-full">
                     <input
                       id="reg-birth-date"
