@@ -5,6 +5,14 @@ import { storage } from "./storage";
 import { insertPromotionSchema, insertUserRegisterSchema } from "@shared/schema";
 import { z } from "zod";
 
+const flightFilterSchema = z.object({
+  origin: z.string().optional(),
+  destination: z.string().optional(),
+  stops: z.coerce.number().int().min(0).optional(),
+  airline: z.string().optional(),
+  maxPrice: z.coerce.number().optional(),
+});
+
 const loginSchema = z.object({
   username: z.string().min(1),
   password: z.string().min(1),
@@ -14,6 +22,19 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  app.get("/api/flights", async (req, res) => {
+    try {
+      const filters = flightFilterSchema.parse(req.query);
+      const result = await storage.getFlights(filters);
+      res.json(result);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: "Parâmetros inválidos", errors: err.errors });
+      }
+      res.status(500).json({ message: "Erro ao buscar voos" });
+    }
+  });
+
   app.get("/api/promotions", async (_req, res) => {
     try {
       const promos = await storage.getPromotions();

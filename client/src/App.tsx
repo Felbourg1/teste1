@@ -7,12 +7,14 @@ import { AuthProvider } from "@/context/AuthContext";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Perfil from "@/pages/perfil";
+import Busca from "@/pages/busca";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/perfil" component={Perfil} />
+      <Route path="/busca" component={Busca} />
       <Route component={NotFound} />
     </Switch>
   );

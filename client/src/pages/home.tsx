@@ -369,6 +369,7 @@ export default function Home() {
 
                   <button
                     data-testid="btn-buscar"
+                    onClick={() => setLocation("/busca")}
                     className="flex items-center justify-center gap-2 bg-[#6750a4] text-white text-sm font-medium leading-5 px-6 h-14 rounded-r-[4px] hover:opacity-90 transition-opacity shrink-0"
                   >
                     <Search className="w-5 h-5" />

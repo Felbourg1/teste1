@@ -118,6 +118,13 @@ export default function Perfil() {
             <p className="text-[#79747e] text-sm">
               Explore nossas promoções e encontre sua próxima aventura!
             </p>
+            <button
+              data-testid="btn-buscar-passagens"
+              onClick={() => setLocation("/busca")}
+              className="mt-2 bg-[#6750a4] text-white text-sm font-medium leading-5 px-6 py-3 rounded-[100px] hover:opacity-90 transition-opacity"
+            >
+              Buscar passagens
+            </button>
           </div>
         </div>
       </section>

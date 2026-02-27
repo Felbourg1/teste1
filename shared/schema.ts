@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, numeric, date, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, numeric, date, boolean, serial } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -52,3 +52,25 @@ export const insertPromotionSchema = createInsertSchema(promotions).omit({
 
 export type InsertPromotion = z.infer<typeof insertPromotionSchema>;
 export type Promotion = typeof promotions.$inferSelect;
+
+export const flights = pgTable("flights", {
+  id: serial("id").primaryKey(),
+  airline: text("airline").notNull(),
+  airline_logo: text("airline_logo"),
+  origin: text("origin").notNull(),
+  origin_code: text("origin_code").notNull(),
+  destination: text("destination").notNull(),
+  destination_code: text("destination_code").notNull(),
+  departure_time: text("departure_time").notNull(),
+  arrival_time: text("arrival_time").notNull(),
+  duration_minutes: integer("duration_minutes").notNull(),
+  stops: integer("stops").notNull().default(0),
+  price: numeric("price", { precision: 10, scale: 2 }).notNull(),
+  baggage_fee: numeric("baggage_fee", { precision: 10, scale: 2 }).notNull().default("0"),
+  boarding_tax: numeric("boarding_tax", { precision: 10, scale: 2 }).notNull().default("0"),
+  flight_date: date("flight_date").notNull(),
+});
+
+export const insertFlightSchema = createInsertSchema(flights).omit({ id: true });
+export type InsertFlight = z.infer<typeof insertFlightSchema>;
+export type Flight = typeof flights.$inferSelect;

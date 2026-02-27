@@ -1,6 +1,6 @@
-import { type User, type InsertUser, type Promotion, type InsertPromotion, users, promotions } from "@shared/schema";
+import { type User, type InsertUser, type Promotion, type InsertPromotion, type Flight, users, promotions, flights } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, and, ilike, or } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
@@ -9,6 +9,7 @@ export interface IStorage {
   getPromotions(): Promise<Promotion[]>;
   getPromotion(id: number): Promise<Promotion | undefined>;
   createPromotion(promo: InsertPromotion): Promise<Promotion>;
+  getFlights(filters?: { origin?: string; destination?: string; stops?: number; airline?: string; maxPrice?: number }): Promise<Flight[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -39,6 +40,40 @@ export class DatabaseStorage implements IStorage {
   async createPromotion(promo: InsertPromotion): Promise<Promotion> {
     const result = await db.insert(promotions).values(promo).returning();
     return result[0];
+  }
+
+  async getFlights(filters?: { origin?: string; destination?: string; stops?: number; airline?: string; maxPrice?: number }): Promise<Flight[]> {
+    let query = db.select().from(flights).$dynamic();
+    const conditions = [];
+
+    if (filters?.origin) {
+      conditions.push(
+        or(
+          ilike(flights.origin, `%${filters.origin}%`),
+          ilike(flights.origin_code, `%${filters.origin}%`)
+        )
+      );
+    }
+    if (filters?.destination) {
+      conditions.push(
+        or(
+          ilike(flights.destination, `%${filters.destination}%`),
+          ilike(flights.destination_code, `%${filters.destination}%`)
+        )
+      );
+    }
+    if (filters?.stops !== undefined && filters.stops >= 0) {
+      conditions.push(eq(flights.stops, filters.stops));
+    }
+    if (filters?.airline) {
+      conditions.push(ilike(flights.airline, `%${filters.airline}%`));
+    }
+
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions));
+    }
+
+    return await query;
   }
 }
 
